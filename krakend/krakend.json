@@ -1,0 +1,33 @@
+{
+  "version": 3,
+  "port": 8080,
+  "endpoints": [
+    {
+      "endpoint": "/ws/{room}",
+      "input_query_strings": ["*"],
+      "backend": [
+        {
+          "host": ["ws://app:8000"],
+          "url_pattern": "/ws",
+          "disable_host_sanitize": true
+        }
+      ],
+      "extra_config": {
+        "websocket": {
+          "input_headers": ["Authorization", "Cookie"],
+          "connect_event": true,
+          "disconnect_event": true,
+          "read_buffer_size": 4096,
+          "write_buffer_size": 4096,
+          "message_buffer_size": 4096,
+          "max_message_size": 3200000,
+          "write_wait": "10s",
+          "pong_wait": "60s",
+          "ping_period": "54s",
+          "max_retries": 0,
+          "backoff_strategy": "exponential"
+        }
+      }
+    }
+  ]
+}
